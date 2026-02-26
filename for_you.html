@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Amiri&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: "Amiri", serif;
+    background: linear-gradient(135deg, #ffe6f0, #fff0f5); /* صورتی و هلویی ملایم */
+    overflow: hidden;
+}
+
+/* ---------- LOGIN ---------- */
+#login {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(135deg, #f8dfe7, #fff0f5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+}
+
+.login-box {
+    background: rgba(255,255,255,0.95);
+    padding: 30px;
+    border-radius: 16px;
+    text-align: center;
+    width: 280px;
+    box-shadow: 0 20px 50px rgba(255,182,193,0.3);
+}
+
+.login-box input {
+    width: 100%;
+    padding: 12px;
+    margin-top: 15px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+}
+
+.login-box button {
+    margin-top: 15px;
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    background: #ff69b4;
+    color: #fff;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+#error {
+    margin-top: 10px;
+    color: #b00000;
+    font-size: 14px;
+}
+
+/* ---------- MAIN ---------- */
+#main {
+    display: none;
+    height: 100vh;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ---------- ENVELOPE ---------- */
+.envelope {
+    width: 260px;
+    height: 180px;
+    background: #ffd1dc; /* صورتی روشن */
+    border-radius: 14px;
+    position: relative;
+    cursor: pointer;
+    box-shadow: 0 25px 60px rgba(255,182,193,0.35);
+    transition: transform 0.3s ease;
+}
+
+.envelope:hover {
+    transform: translateY(-5px) rotate(-1deg);
+}
+
+.envelope::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    clip-path: polygon(0 0,100% 0,50% 60%);
+    background: #ffc0cb; /* درب پاکت کمی روشن‌تر */
+    border-radius: 14px 14px 0 0;
+}
+
+/* ---------- SEAL ---------- */
+.seal {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-10deg);
+    width: 50px;
+    height: 50px;
+    background: radial-gradient(circle at 30% 30%, #ff1493, #ff69b4); /* صورتی پررنگ */
+    border-radius: 50%;
+    border: 2px solid #c71585;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+    font-size: 14px;
+    pointer-events: none;
+}
+
+/* ---------- PAPER ---------- */
+#paper {
+    position: fixed;
+    inset: 0;
+    background: rgba(255,192,203,0.2);
+    backdrop-filter: blur(6px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+}
+
+.paper-box {
+    width: 260px;
+    height: 320px;
+    background: #fff0f5; /* کرم روشن/صورتی ملایم */
+    border-radius: 18px;
+    padding: 20px;
+    box-shadow: 0 30px 70px rgba(255,182,193,0.35);
+    transition: 0.6s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+    cursor: pointer;
+}
+
+.paper-box.zoom {
+    width: 90%;
+    height: 90%;
+    overflow-y: auto;
+}
+
+.preview {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #a63d7c;
+}
+
+.full {
+    display: none;
+    font-size: 16px;
+    line-height: 2;
+    margin-top: 20px;
+    color: #663366;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div id="login">
+  <div class="login-box">
+    <input type="password" id="pass" placeholder="Password">
+    <button onclick="check()">Enter</button>
+    <div id="error"></div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div id="main">
+  <div class="envelope" onclick="openEnvelope()">
+    <div class="seal">pania</div>
+  </div>
+</div>
+
+<!-- PAPER -->
+<div id="paper">
+  <div class="paper-box" onclick="zoomPaper(this)">
+    <div class="preview">
+      							                                             سلام پانیا ریحانم
+				                      خب راستش من ادم نوشتن نیستن فقط چیزی که تو دلم هست رو مینویسم
+				           نمیدونم از کجا شروع باید بکنم...
+			    
+    </div>
+
+    <div class="full">
+			                                                                                              میدونی یعضی وقتا با خودم میگم کاش هیچوقت ندیده بودمت
+		           کاش اونروز اون اردو رو نمیومدم همش با خودم میگم اگه اون روز نمیرفتم هیچوقت اون نزدیکی که بهم داشتیم
+				اتفاق نمیوفتاد ولی خب چه فرقی میکرد دلی که برای تو قرار بود بلرزه تو هر شرایطی میلرزید و دل من هم برای تو لرزید یرایه اون چشم هایی که وقتی برای بار اول چشم بهشون خورد ته قلبم گیلیولی شد دلم گیر کرد بین پیچ و تاپ موهای فرفریت دقیقا زمانی که هیچکسو دلم نمیخواست میخواستم تا میتونم از عشقو عاشقی دور بمونم ولی این دل لعنتی کنترلش دست من نبود.. نمیدونستم داره چه اتفاقی میوفته همش خودمو سرزنش میکردم که نه این درست نیست اصلا درست نیست همون اول میدونستم احساساتم اشتباهه ولی خب چیکار میکردم چیکار میتونستم بکنم هیچی. اون تایم رفتارت برام عجیب بود رفتارت جوری بود که اینگار ازم خوشت میاد ولی در عین حال نه هنوز از هیچی خبر نداشتم گیجو منگ بودم نمیدونستم داره چه اتفاقی میوفته تا اینکه روزی رسید که خیلی جدی راجبش یاهم صحبت کردیم و فهمیدم ی حسی بهم داری ولی ازش مطمعن نبودی و خب منم نباید ازش مطمعن بودم چون اولین بارت بود از ی دختر خوشت میومد ولی خب دل بیچاره منو چیکار میکردم وقتی میدونست نباید مطمعن باشع عادت کرده بود بهش اصلا حتی فکر اون روزی نمیکردم که از بین بره اون احساست هیچوقت. عادتکرده بودم دیگ با خودم میگفتم احساسش واقیه اره عادت کرده بودم به اون حرفا به اون رفتار به اون چشم هایی که وقتی منو میدید میخندید. اون تایم قلبم خوشحال بود اینگار بعد از کلی دویدن تازه رسیده خونه خونشو پیدا کرده چمیدونستم قراره اینقد زود تموم بشه اون خوشحالیه از ته دلم  تو اوج خوشحالیم تو اوج روزایه خوب ورق برگشت دیگه نه تو مثل قبل بودی و نه اون احساساتی که داشتی نسبت بهم من همه چیو میدونستم از همون روز اول بهم همه چیو گفنی ولی خب دل عاشق من مگه حالیش بود ولی خب اینا دلیل نمیشن دست بکشم از احساساتم نسبت بهت زیاد دوست دارم مشکل خب از منه تو قلبم لونه کردی بچه (افتضاح نوشتم میدونم ولی بروم نیاررر نمید.نم همینجوری نوشتم برات دوستت دارم بچه زیادی)    
+این شعر هم برای تو که دوست داشتنت دشوار و فراموش کردنت نا ممکن                          م</br>
+
+				
+				                        دردادگاه عشق
+                                         قسم عشقم بود وکیلم دلم بود و حضار جمعی از عاشقانه دلسوخته   
+			                             قاضی نامم رابلند خواند و گناهم را دوست داشتن تو اعلام کرد
+			                                           محکوم شدم به تنهایی و مرگ
+			                                  درکنار چوبه دار اخرین ارزویم را از من خواستند 
+			                                       ومن گفتم به تو بگویند دوستت دارم
+			    </div>
+  </div>
+</div>
+
+<script>
+let tries = 0;
+const PASSWORD = "1404/10/01";
+
+function check(){
+    const val = document.getElementById("pass").value;
+    const err = document.getElementById("error");
+
+    if(val === PASSWORD){
+        document.getElementById("login").style.display = "none";
+        document.getElementById("main").style.display = "flex";
+    } else {
+        tries++;
+        if(tries === 1) err.innerText = "واقعا نمیدونی؟";
+        if(tries === 2) err.innerText = "اشتباه پانیا";
+        if(tries === 3){
+            err.innerText = "بازم اشتباه پانی";
+            document.getElementById("pass").disabled = true;
+            setTimeout(()=>{
+                tries = 0;
+                document.getElementById("pass").disabled = false;
+                err.innerText = "";
+            },120000);
+        }
+    }
+}
+
+function openEnvelope(){
+    document.getElementById("paper").style.display = "flex";
+}
+
+function zoomPaper(el){
+    el.classList.add("zoom");
+    el.querySelector(".full").style.display = "block";
+}
+</script>
+
+</body>
+</html>
